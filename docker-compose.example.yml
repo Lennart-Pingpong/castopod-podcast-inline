@@ -1,0 +1,14 @@
+# Excerpt: the Castopod service with podcast-inline mounted.
+# Paths assume this repository is cloned next to your docker-compose.yml.
+services:
+  castopod:
+    image: castopod/castopod:1.15.5   # pin it – the theme replaces whole template directories
+    volumes:
+      # ... your existing volumes (media, .env) stay as they are ...
+      # podcast-inline: whole directories, read-only; themes and modules always together
+      - ./castopod-podcast-inline/themes/cp_app:/app/themes/cp_app:ro
+      - ./castopod-podcast-inline/themes/cp_admin:/app/themes/cp_admin:ro
+      - ./castopod-podcast-inline/public/podcast-inline:/app/public/podcast-inline:ro
+      - ./castopod-podcast-inline/modules/Config:/app/modules/Config:ro
+      - ./castopod-podcast-inline/modules/Database:/app/modules/Database:ro
+      - ./castopod-podcast-inline/modules/Sponsors:/app/modules/Sponsors:ro

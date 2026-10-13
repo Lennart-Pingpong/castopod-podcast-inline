@@ -1,0 +1,50 @@
+/*
+ * castpod-patches: Abschnitt „Sponsoren“ im Castopod-Admin.
+ * Castopods Admin-CSS ist fertig kompiliert; hier nur, was es dort nicht gibt.
+ * Farben aus Castopods Theme-Variablen.
+ */
+.pi-sp-liste { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.pi-sp-eintrag {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+}
+.pi-sp-vorschau {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 160px;
+  height: 80px;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid hsl(var(--color-border-subtle));
+  border-radius: 8px;
+}
+.pi-sp-vorschau img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.pi-sp-link { overflow-wrap: anywhere; }
+.pi-sp-minus,
+.pi-sp-plus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.pi-sp-minus { color: #fff; background: #dc2626; }
+.pi-sp-minus:hover { background: #b91c1c; }
+.pi-sp-plus { color: hsl(var(--color-accent-contrast)); background: hsl(var(--color-accent-base)); }
+.pi-sp-plus[disabled] { color: #000; background: #d1d5db; cursor: not-allowed; opacity: .7; }
+.pi-sp-plus-zeile { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.pi-sp-neu > summary { list-style: none; }
+.pi-sp-neu > summary::-webkit-details-marker { display: none; }
+.pi-sp-neu[open] .pi-sp-plus { transform: rotate(45deg); }
+@media (max-width: 479px) {
+  .pi-sp-eintrag { grid-template-columns: 120px minmax(0, 1fr) auto; gap: 10px; }
+  .pi-sp-vorschau { width: 120px; height: 64px; }
+}

@@ -1,0 +1,606 @@
+/*
+ * podcast-inline – eigenes Stylesheet für die Castopod-Startseite.
+ * Castopods Tailwind ist fertig kompiliert (unbenutzte Klassen fehlen), deshalb
+ * eigene Klassen mit Präfix pi-. Farben kommen aus Castopods Theme-Variablen
+ * (/themes/colors), damit die Farbwahl der Instanz weiter wirkt.
+ * Schriften wie auf pingpong-workshops.de: Überschriften Bricolage Grotesque, Fließtext Figtree.
+ */
+
+.pi-body {
+  --pi-emoji: 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --pi-schrift-text: 'Figtree', ui-sans-serif, system-ui, sans-serif, var(--pi-emoji);
+  --pi-schrift-titel: 'Bricolage Grotesque', 'Figtree', ui-sans-serif, system-ui, sans-serif, var(--pi-emoji);
+  --pi-akzent: hsl(var(--color-accent-base));
+  --pi-akzent-dunkel: hsl(var(--color-accent-hover));
+  --pi-akzent-kontrast: hsl(var(--color-accent-contrast));
+  --pi-text: hsl(var(--color-text-base));
+  --pi-text-leise: hsl(var(--color-text-muted));
+  --pi-flaeche: hsl(var(--color-background-elevated));
+  --pi-grund: hsl(var(--color-background-base));
+  --pi-linie: hsl(var(--color-border-subtle));
+  --pi-rund: 16px;
+  --pi-breite: 1200px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+.pi-body,
+.pi-body .font-sans {
+  font-family: var(--pi-schrift-text);
+}
+.pi-body { color: var(--pi-text); }
+.pi-body .font-display,
+.pi-h1, .pi-h2, .pi-h3, .pi-kachel-titel {
+  font-family: var(--pi-schrift-titel);
+}
+
+/* ---------- Rahmen und Banner ---------- */
+.pi-rahmen {
+  width: 100%;
+  max-width: var(--pi-breite);
+  margin: 0 auto;
+  flex: 1 0 auto;
+}
+.pi-banner {
+  position: relative;
+  aspect-ratio: 3 / 1;
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+@media (min-width: 1232px) {
+  .pi-banner { border-radius: 0 0 var(--pi-rund) var(--pi-rund); overflow: hidden; }
+}
+.pi-banner-knoepfe {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  gap: 8px;
+}
+@media (max-width: 639px) {
+  .pi-banner-knoepfe { right: 8px; bottom: 8px; transform: scale(.85); transform-origin: bottom right; }
+}
+.pi-inhalt {
+  padding: 0 16px 64px;
+}
+@media (min-width: 768px) {
+  .pi-inhalt { padding: 0 32px 96px; }
+}
+
+/* ---------- Kopf ---------- */
+.pi-kopf {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  padding-top: 28px;
+}
+.pi-kopf-bild { order: -1; }
+.pi-cover {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 12px 32px -12px rgb(0 0 0 / .35);
+  margin: 0 auto;
+}
+@media (min-width: 1024px) {
+  .pi-kopf {
+    grid-template-columns: minmax(0, 1fr) 400px;
+    gap: 56px;
+    padding-top: 56px;
+    align-items: start;
+  }
+  .pi-kopf-bild { order: 0; }
+  .pi-cover { width: 400px; max-width: none; }
+}
+.pi-h1 {
+  font-size: 34px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0 0 20px;
+  overflow-wrap: break-word;
+}
+@media (min-width: 768px) {
+  .pi-h1 { font-size: 44px; }
+}
+
+/* lesbarer Fließtext (Podcast-Beschreibung, Einleitungen) */
+.pi-lesetext {
+  font-size: 18px;
+  line-height: 1.6;
+  max-width: 68ch;
+}
+@media (min-width: 768px) {
+  .pi-lesetext { font-size: 20px; }
+}
+.pi-lesetext p, .pi-lesetext ul, .pi-lesetext ol { margin: 0 0 1em; }
+.pi-lesetext ul { list-style: disc; padding-left: 1.3em; }
+.pi-lesetext ol { list-style: decimal; padding-left: 1.3em; }
+.pi-lesetext a {
+  color: var(--pi-akzent-dunkel);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.pi-lesetext strong { font-weight: 700; }
+.pi-schmal { max-width: 68ch; }
+
+/* ---------- Knöpfe ---------- */
+.pi-knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+.pi-knopf {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 2px solid var(--pi-akzent);
+  border-radius: 999px;
+  background: var(--pi-flaeche);
+  color: var(--pi-akzent-dunkel);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.pi-knopf:hover { background: hsl(var(--color-background-highlight, var(--color-background-base))); }
+.pi-knopf:focus-visible, .pi-play:focus-within, .pi-app:focus-visible {
+  outline: 3px solid var(--pi-akzent);
+  outline-offset: 2px;
+}
+.pi-knopf--primaer {
+  background: var(--pi-akzent);
+  color: var(--pi-akzent-kontrast);
+}
+.pi-knopf--primaer:hover { background: var(--pi-akzent-dunkel); border-color: var(--pi-akzent-dunkel); }
+.pi-knopf--klein { min-height: 40px; padding: 0 16px; font-size: 15px; }
+
+/* ---------- Abschnitte ---------- */
+.pi-abschnitt {
+  margin-top: 64px;
+  scroll-margin-top: 24px;
+}
+@media (min-width: 768px) {
+  .pi-abschnitt { margin-top: 88px; }
+}
+.pi-h2 {
+  font-size: 30px;
+  line-height: 1.15;
+  font-weight: 700;
+  margin: 0 0 24px;
+}
+@media (min-width: 768px) {
+  .pi-h2 { font-size: 36px; }
+}
+.pi-h3 {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 40px 0 8px;
+}
+.pi-leer, .pi-hinweis {
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--pi-text-leise);
+  max-width: 68ch;
+  margin-bottom: 16px;
+}
+.pi-leer { font-size: 19px; }
+
+/* ---------- Episoden-Raster ---------- */
+.pi-raster {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+@media (min-width: 640px) {
+  .pi-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .pi-raster { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+}
+.pi-kachel {
+  display: flex;
+  flex-direction: column;
+  background: var(--pi-flaeche);
+  border-radius: var(--pi-rund);
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgb(0 0 0 / .08), 0 8px 24px -16px rgb(0 0 0 / .25);
+}
+.pi-kachel-bild {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  background: var(--pi-linie);
+}
+.pi-kachel-bild img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .2s ease;
+}
+.pi-kachel-bild:hover img { transform: scale(1.02); }
+.pi-kachel-premium {
+  position: absolute;
+  top: 10px; left: 10px;
+  width: 36px; height: 36px; padding: 6px;
+  border-radius: 999px;
+  background: var(--pi-akzent);
+  color: var(--pi-akzent-kontrast);
+}
+.pi-kachel-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 18px 20px 20px;
+}
+.pi-kachel-meta {
+  display: flex;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--pi-text-leise);
+  margin: 0 0 6px;
+}
+.pi-kachel-titel {
+  font-size: 21px;
+  line-height: 1.25;
+  font-weight: 700;
+  margin: 0 0 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.5em; /* zwei Zeilen reserviert: Knöpfe stehen in jeder Reihe auf gleicher Höhe */
+}
+.pi-kachel-titel a { color: inherit; text-decoration: none; }
+.pi-kachel-titel a:hover { text-decoration: underline; }
+.pi-kachel-auszug {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--pi-text-leise);
+  margin: 0 0 16px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.pi-kachel-knoepfe {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Abspielen: Castopods <play-episode-button> plus Beschriftung, die ganze Pille ist klickbar */
+.pi-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px 0 0;
+  border-radius: 999px;
+  background: var(--pi-akzent);
+  color: var(--pi-akzent-kontrast);
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  user-select: none;
+}
+.pi-play:hover { background: var(--pi-akzent-dunkel); }
+.pi-play play-episode-button { display: inline-flex; }
+
+/* ---------- Schreib uns / Aktivitäten ---------- */
+.pi-beitraege {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.pi-weitere > summary {
+  list-style: none;
+  width: max-content;
+  margin-top: 4px;
+}
+.pi-weitere > summary::-webkit-details-marker { display: none; }
+.pi-weitere[open] > summary { margin-bottom: 16px; }
+
+/* ---------- Abonnieren ---------- */
+.pi-apps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 8px 0 20px;
+  padding: 0;
+  list-style: none;
+}
+.pi-app {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 10px 16px;
+  background: var(--pi-flaeche);
+  border: 1px solid var(--pi-linie);
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--pi-text);
+  text-decoration: none;
+}
+.pi-app:hover { border-color: var(--pi-akzent); }
+.pi-app-logo { width: 30px; height: 30px; flex: none; }
+.pi-rss-logo {
+  background: #f97316;
+  color: #fff;
+  border-radius: 8px;
+  padding: 4px;
+}
+.pi-rss {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.pi-rss-feld { flex: 1 1 260px; display: flex; }
+.pi-rss-feld input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--pi-linie);
+  border-radius: 12px;
+  background: var(--pi-flaeche);
+  font-size: 15px;
+  color: var(--pi-text);
+}
+.pi-unsichtbar {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Fußzeile (ehemals Seitenleiste) ---------- */
+.pi-footer {
+  background: var(--pi-flaeche);
+  border-top: 1px solid var(--pi-linie);
+  color: var(--pi-text-leise);
+  font-size: 15px;
+}
+.pi-footer-innen {
+  max-width: var(--pi-breite);
+  margin: 0 auto;
+  padding: 36px 16px 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px 56px;
+}
+@media (min-width: 768px) {
+  .pi-footer-innen { padding: 40px 32px 8px; }
+}
+.pi-footer-titel {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--pi-text);
+  margin: 0 0 8px;
+}
+.pi-footer-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.pi-footer-icons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px; height: 36px;
+  font-size: 26px;
+  color: var(--pi-text-leise);
+}
+.pi-footer-icons a:hover { color: var(--pi-text); }
+.pi-footer-rss {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--pi-text);
+}
+.pi-footer-rss .pi-rss-logo { width: 28px; height: 28px; }
+.pi-footer-unten {
+  max-width: var(--pi-breite);
+  margin: 0 auto;
+  padding: 20px 16px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  font-size: 13px;
+}
+.pi-footer-seiten {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 0;
+  margin-bottom: 6px;
+}
+.pi-footer-castopod { display: inline-flex; align-items: center; font-weight: 700; }
+.pi-footer-castopod:hover { text-decoration: underline; }
+
+/* ---------- Einzelfolge ---------- */
+.pi-folge-kopf {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  padding-top: 24px;
+}
+.pi-folge-bild {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--pi-linie);
+  box-shadow: 0 12px 32px -12px rgb(0 0 0 / .35);
+}
+.pi-folge-bild img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pi-folge-explicit { position: absolute; left: 10px; bottom: 10px; }
+@media (min-width: 768px) {
+  .pi-folge-kopf {
+    grid-template-columns: 360px minmax(0, 1fr);
+    gap: 48px;
+    padding-top: 48px;
+    align-items: start;
+  }
+  .pi-folge-bild { width: 360px; max-width: none; }
+}
+.pi-folge-podcast {
+  display: inline-block;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--pi-akzent-dunkel);
+  text-decoration: none;
+  margin-bottom: 10px;
+}
+.pi-folge-podcast:hover { text-decoration: underline; text-underline-offset: 3px; }
+.pi-folge-h1 { margin-bottom: 12px; }
+.pi-folge-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  font-size: 17px;
+  color: var(--pi-text-leise);
+  margin: 0 0 20px;
+}
+.pi-play--gross { min-height: 48px; font-size: 16px; padding-right: 22px; }
+.pi-teilen-status { align-self: center; font-weight: 700; color: var(--pi-akzent-dunkel); }
+.pi-teilen-feld { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; max-width: 520px; font-size: 15px; }
+.pi-teilen-feld[hidden] { display: none; }
+.pi-teilen-feld input {
+  min-height: 44px; padding: 0 12px;
+  border: 1px solid var(--pi-linie); border-radius: 12px;
+  background: var(--pi-flaeche); color: var(--pi-text); font-size: 15px;
+}
+.pi-folge-extras { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; font-size: 15px; }
+.pi-folge-personen { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.pi-abschnitt--nah { margin-top: 48px; }
+@media (min-width: 768px) {
+  .pi-abschnitt--nah { margin-top: 64px; }
+}
+
+/* anklickbare Zeitstempel (Kapitel, Transkript, Zeitangaben in den Shownotes) */
+.pi-zeit {
+  display: inline-block;
+  padding: 1px 8px;
+  margin-right: 6px;
+  border-radius: 6px;
+  background: hsl(var(--color-background-highlight, var(--color-background-base)));
+  border: 1px solid var(--pi-linie);
+  color: var(--pi-akzent-dunkel);
+  font: inherit;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.pi-zeit:hover { border-color: var(--pi-akzent); }
+.pi-zeit:focus-visible { outline: 3px solid var(--pi-akzent); outline-offset: 2px; }
+.pi-kapitel {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-width: 68ch;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.pi-kapitel li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; padding: 8px 0; border-bottom: 1px solid var(--pi-linie); }
+.pi-kapitel-link { font-size: 15px; color: var(--pi-akzent-dunkel); text-decoration: underline; }
+.pi-transkript > summary { list-style: none; width: max-content; }
+.pi-transkript > summary::-webkit-details-marker { display: none; }
+.pi-transkript[open] > summary { margin-bottom: 20px; }
+.pi-transkript-text { font-size: 18px; line-height: 1.6; }
+.pi-transkript-text p { margin: 0 0 .9em; }
+.pi-kommentare { display: flex; flex-direction: column; gap: 8px; }
+.pi-alle { margin-top: 28px; }
+
+/* Social-Links größer (Lennart 11.10.: „icons für die socials bissl größer"): Tippfläche 48 px, Icon 32 px */
+.pi-footer-icons.pi-footer-social { gap: 8px; margin-left: -6px; }
+.pi-footer-icons.pi-footer-social a {
+  width: 48px; height: 48px;
+  font-size: 32px;
+  border-radius: 12px;
+  color: var(--pi-text);
+}
+.pi-footer-icons.pi-footer-social a:hover { background: var(--pi-grund); }
+.pi-footer-icons.pi-footer-social a:focus-visible { outline: 3px solid var(--pi-akzent); outline-offset: 2px; }
+
+/* ---------- Sponsoren (unter Cover bzw. Folgenbild) ----------
+ * 1 → eins zentriert · 2–4 → 2 pro Reihe · 5–6 → 3 pro Reihe (Klasse aus der Vorlage).
+ * Zellen haben je Raster eine feste Höhe, das Bild wird eingepasst (contain), nie beschnitten.
+ * Weißer Grund, weil Sponsorenlogos fast immer für Weiß gemacht sind.
+ * Telefon: unter Name/Beschreibung/Knöpfen (Spezifikation), Rechner: direkt unter dem Bild. */
+.pi-sponsoren {
+  --pi-sp-luecke: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--pi-sp-luecke);
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+.pi-sp-zelle { flex: 0 0 calc((100% - var(--pi-sp-luecke)) / 2); height: 104px; min-width: 0; }
+.pi-sp-1 .pi-sp-zelle { flex-basis: 75%; height: 128px; }
+.pi-sp-3 .pi-sp-zelle { flex-basis: calc((100% - 2 * var(--pi-sp-luecke)) / 3); height: 84px; }
+/* Telefon: höchstens 2 pro Reihe – bei 3 Spalten würden Logos in der 320-px-Spalte zu klein (77 px) */
+@media (max-width: 639px) {
+  .pi-sp-3 .pi-sp-zelle { flex-basis: calc((100% - var(--pi-sp-luecke)) / 2); height: 104px; }
+}
+.pi-sp-flaeche {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid var(--pi-linie);
+  border-radius: 12px;
+  overflow: hidden;
+}
+a.pi-sp-flaeche { transition: box-shadow .15s, border-color .15s; }
+a.pi-sp-flaeche:hover { border-color: var(--pi-akzent); box-shadow: 0 6px 18px -10px rgb(0 0 0 / .4); }
+a.pi-sp-flaeche:focus-visible { outline: 3px solid var(--pi-akzent); outline-offset: 2px; }
+.pi-sp-flaeche img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+/* Sponsoren stehen immer direkt unter dem großen Bild – auch einspaltig am Telefon
+   (Lennart, 11.10.2026: „oben im bereich unter dem podcast logo"). Die Bildspalte bleibt
+   dafür ein Block; einspaltig so breit wie das Cover und mittig. */
+.pi-kopf-bild > .pi-sponsoren,
+.pi-folge-bildspalte > .pi-sponsoren { margin-top: 16px; }
+@media (max-width: 1023px) {
+  .pi-kopf-bild > .pi-sponsoren { max-width: 320px; margin-left: auto; margin-right: auto; }
+}
+@media (max-width: 767px) {
+  .pi-folge-bildspalte > .pi-sponsoren { max-width: 320px; margin-left: auto; margin-right: auto; }
+}
+@media (min-width: 1024px) {
+  .pi-kopf-bild > .pi-sponsoren { margin-top: 24px; }
+}
+@media (min-width: 768px) {
+  .pi-folge-bildspalte > .pi-sponsoren { margin-top: 24px; max-width: 360px; }
+}
