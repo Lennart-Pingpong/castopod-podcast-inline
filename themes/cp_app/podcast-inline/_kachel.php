@@ -38,7 +38,16 @@ $gesperrt = $episode->is_premium && ! is_unlocked($podcast->handle);
             <time datetime="PT<?= $sekunden ?>S"><?= $dauer ?></time>
         </p>
         <h3 class="pi-kachel-titel"><a href="<?= $episode->link ?>" data-pi="kachel-titel"><?= esc($episode->title) ?></a></h3>
-        <p class="pi-kachel-auszug"><?= esc(html_entity_decode($episode->description, ENT_QUOTES | ENT_HTML5)) ?></p>
+        <?php
+        // Auszug: Castopods $episode->description klebt Absätze/Zeilen zusammen („…der Folge00:02:53 …“,
+        // strip_tags ohne Trenner). Vor Block-Tags und <br> ein Leerzeichen, dann wie Castopod verdichten.
+        $auszug = trim((string) preg_replace('~\s+~u', ' ', html_entity_decode(strip_tags((string) preg_replace(
+            '~<(?:br|/?(?:p|li|ul|ol|div|h[1-6]|blockquote|tr))\b[^>]*>~i',
+            ' $0',
+            (string) $episode->description_html,
+        )), ENT_QUOTES | ENT_HTML5)));
+        ?>
+        <p class="pi-kachel-auszug" data-pi="auszug"><?= esc($auszug) ?></p>
         <div class="pi-kachel-knoepfe">
             <?php if ($gesperrt): ?>
                 <a class="pi-knopf pi-knopf--klein pi-knopf--primaer" href="<?= $episode->link ?>"><?= icon('lock-fill') ?> <?= lang('PremiumPodcasts.unlock_episode') ?></a>

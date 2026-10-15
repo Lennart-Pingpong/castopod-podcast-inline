@@ -143,7 +143,7 @@
 
   // 7. Fokus der Unterroute
   var folge = document.querySelector('[data-pi="folge"]');
-  var ziel = folge && { kapitel: 'kapitel', transkript: 'transkript', beitraege: 'schreib-uns' }[folge.getAttribute('data-pi-fokus')];
+  var ziel = folge && { kapitel: 'kapitel', shownotes: 'shownotes', transkript: 'transkript', beitraege: 'schreib-uns' }[folge.getAttribute('data-pi-fokus')];
   if (ziel && !location.hash && document.getElementById(ziel)) {
     window.addEventListener('load', function () { document.getElementById(ziel).scrollIntoView(); });
   }

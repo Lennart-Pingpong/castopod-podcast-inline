@@ -33,3 +33,23 @@ $routes->group(
         ]);
     },
 );
+
+/*
+ * Etappe 4: Schreiben im Namen des Podcasts, dessen Seite man ansieht (Modules\Schreiben).
+ * Öffentliche Podcast-URLs, nur POST. CSRF prüft Castopods globaler Filter, Anmeldung und
+ * Recht der Controller (403). Der Podcast kommt aus der URL, nie aus einem Formularfeld.
+ */
+$routes->group(
+    '@(:podcastHandle)',
+    [
+        'namespace' => 'Modules\Schreiben\Controllers',
+    ],
+    static function ($routes): void {
+        $routes->post('pi-beitrag', 'SchreibenController::beitrag/$1', [
+            'as' => 'pi-beitrag',
+        ]);
+        $routes->post('episodes/(:slug)/pi-kommentar', 'SchreibenController::kommentar/$1/$2', [
+            'as' => 'pi-kommentar',
+        ]);
+    },
+);

@@ -11,7 +11,7 @@
  *
  * @var \App\Entities\Podcast $podcast
  * @var \App\Entities\Episode $episode
- * @var string $fokus  '' | 'beitraege' | 'kapitel' | 'transkript'
+ * @var string $fokus  '' | 'beitraege' | 'kapitel' | 'transkript' (intern auch 'shownotes')
  */
 
 use App\Models\EpisodeModel;
@@ -38,7 +38,7 @@ $lies = static function (?string $schluessel): ?array {
     try {
         $inhalt = service('file_manager')->getFileContents($schluessel);
     } catch (Throwable $e) {
-        log_message('warning', 'podcast-inline: {key} nicht lesbar: {msg}', ['key' => $schluessel, 'msg' => $e->getMessage()]);
+        log_message('error', 'podcast-inline: {key} nicht lesbar: {msg}', ['key' => $schluessel, 'msg' => $e->getMessage()]);
 
         return null;
     }
@@ -46,8 +46,21 @@ $lies = static function (?string $schluessel): ?array {
 
     return is_array($daten) ? $daten : null;
 };
+// Kapitel, die `spark kapitel:aus-shownotes` aus den Shownotes erzeugt hat, stehen schon als
+// klickbare Zeitstempel in den Shownotes – kein zweiter Block. Eigener Block nur für hochgeladene.
+$kapitelAuto = false;
+if ($episode->chapters_id !== null) {
+    try {
+        $kapitelAuto = \Modules\Kapitel\Abgleich::istAutomatisch((int) $episode->chapters_id);
+    } catch (Throwable $e) {
+        log_message('error', 'podcast-inline: Kapitel-Herkunft nicht lesbar: {msg}', ['msg' => $e->getMessage()]);
+    }
+}
+if ($kapitelAuto && $fokus === 'kapitel') {
+    $fokus = 'shownotes'; // /chapters springt dann zu den Shownotes
+}
 $kapitel = [];
-foreach (($lies($episode->chapters?->file_key)['chapters'] ?? []) as $k) {
+foreach (($kapitelAuto ? [] : ($lies($episode->chapters?->file_key)['chapters'] ?? [])) as $k) {
     if ((isset($k['toc']) && $k['toc'] !== true) || ! isset($k['startTime'])) {
         continue;
     }
@@ -218,14 +231,12 @@ $zeit = static fn (float|int $s): string => format_duration((int) $s);
     <h3 class="pi-h3">Kommentare</h3>
     <p class="pi-hinweis">Du bist im Fediverse (z.&nbsp;B. Mastodon)? Folge <strong><?= esc($fediAdresse) ?></strong> und antworte auf unseren Beitrag zur Folge – deine Antwort erscheint hier.</p>
 
-    <?php if (can_user_interact()): ?>
-        <?php // aus episode/comments.php (Castopod 1.15.5)?>
+    <?php if (\Modules\Schreiben\Recht::darfKommentar($podcast->id)): ?>
+        <?php // aus episode/comments.php (Castopod 1.15.5); Etappe 4: schreibt immer als DIESER Podcast?>
         <?= view('_message_block') ?>
-        <form action="<?= route_to('comment-attempt-create', $podcast->id, $episode->id) ?>" method="POST" class="flex p-4 mb-4 shadow bg-elevated gap-x-2 rounded-conditional-2xl pi-schmal">
+        <form action="<?= route_to('pi-kommentar', esc($podcast->handle), esc($episode->slug)) ?>" method="POST" data-pi="kommentar-editor" class="flex p-4 mb-4 shadow bg-elevated gap-x-2 rounded-conditional-2xl pi-schmal">
             <?= csrf_field() ?>
-            <img src="<?= interact_as_actor()
-                ->avatar_image_url ?>" alt="<?= esc(interact_as_actor()
-                ->display_name) ?>" class="w-10 h-10 rounded-full aspect-square" loading="lazy" />
+            <img src="<?= $podcast->actor->avatar_image_url ?>" alt="<?= esc($podcast->actor->display_name) ?>" data-pi="schreibt-als" class="w-10 h-10 rounded-full aspect-square" loading="lazy" />
             <div class="flex flex-col flex-1 min-w-0 gap-y-2">
                 <Forms.Textarea
                     name="message"

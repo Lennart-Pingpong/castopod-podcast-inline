@@ -535,6 +535,17 @@
 .pi-transkript-text { font-size: 18px; line-height: 1.6; }
 .pi-transkript-text p { margin: 0 0 .9em; }
 .pi-kommentare { display: flex; flex-direction: column; gap: 8px; }
+/* Kommentar-/Beitragskopf mit langem Podcastnamen (Etappe 4, Befund L1): Castopods Karten sind
+   flex, ihre Textspalte und die truncate-Spans dürfen ohne min-width:0 nicht schrumpfen – die Seite
+   wurde auf dem Telefon 820 px breit. Name und Handle kürzen jetzt mit „…“. */
+.pi-kommentare article > .flex-1,
+.pi-beitraege article .flex-1,
+.pi-kommentare header a,
+.pi-beitraege header a,
+.pi-kommentare header .truncate,
+.pi-beitraege header .truncate { min-width: 0; }
+.pi-kommentare article,
+.pi-beitraege article { max-width: 100%; }
 .pi-alle { margin-top: 28px; }
 
 /* Social-Links größer (Lennart 11.10.: „icons für die socials bissl größer"): Tippfläche 48 px, Icon 32 px */

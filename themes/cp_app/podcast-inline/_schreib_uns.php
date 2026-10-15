@@ -6,7 +6,8 @@
  * ausgeblendet ist (Plan O3). Darunter Castopods Aktivitäten (Fediverse):
  * die letzten 5 Beiträge sichtbar, der Rest aufklappbar – rein im Browser,
  * damit der Seitencache (ein Eintrag je Route) nicht nach Abfrageparametern
- * unterscheiden muss. Eingeloggte sehen Castopods Beitrags-Editor.
+ * unterscheiden muss. Wer für diesen Podcast schreiben darf, sieht Castopods
+ * Beitrags-Editor – er schreibt als dieser Podcast (Etappe 4, Modules\Schreiben).
  *
  * @var \App\Entities\Podcast $podcast
  * @var list<\App\Entities\Post> $beitraege
@@ -31,13 +32,12 @@ $weitere = array_slice($beitraege, 5);
     <h3 class="pi-h3">Aktivitäten</h3>
     <p class="pi-hinweis">Du bist im Fediverse (z.&nbsp;B. Mastodon)? Folge <strong><?= esc($fediAdresse) ?></strong> und antworte direkt auf unsere Beiträge.</p>
 
-    <?php if (can_user_interact()): ?>
+    <?php if (\Modules\Schreiben\Recht::darfBeitrag($podcast->id)): ?>
+        <?php // Etappe 4: Editor schreibt immer als DIESER Podcast – nur wer für ihn schreiben darf, sieht ihn.?>
         <?php helper('form'); ?>
-        <form action="<?= route_to('post-attempt-create', esc(interact_as_actor()->username)) ?>" method="POST" class="flex p-4 mb-4 shadow bg-elevated gap-x-2 rounded-conditional-2xl pi-schmal">
+        <form action="<?= route_to('pi-beitrag', esc($podcast->handle)) ?>" method="POST" data-pi="beitrag-editor" class="flex p-4 mb-4 shadow bg-elevated gap-x-2 rounded-conditional-2xl pi-schmal">
             <?= csrf_field() ?>
-            <img src="<?= interact_as_actor()
-                ->avatar_image_url ?>" alt="<?= esc(interact_as_actor()
-                ->display_name) ?>" class="w-10 h-10 rounded-full aspect-square" loading="lazy" />
+            <img src="<?= $podcast->actor->avatar_image_url ?>" alt="<?= esc($podcast->actor->display_name) ?>" data-pi="schreibt-als" class="w-10 h-10 rounded-full aspect-square" loading="lazy" />
             <div class="flex flex-col flex-1 min-w-0 gap-y-2">
                 <?= view('_message_block') ?>
                 <Forms.Textarea
