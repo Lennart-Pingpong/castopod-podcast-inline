@@ -286,6 +286,10 @@ value="<?= esc($podcast->new_feed_url) ?>"
 <?= view('podcast/_sponsoren', [
     'podcast' => $podcast,
 ]) ?>
+<?php // castpod-patches: Abspann (03.12.2026, T1) – eigene Formulare, deshalb nach </form> ?>
+<?= view('podcast/_abspann', [
+    'podcast' => $podcast,
+]) ?>
 <?php // @icon("delete-bin-fill")?>
 <Button class="mt-8" variant="danger" uri="<?= route_to('podcast-delete', $podcast->id) ?>" iconLeft="delete-bin-fill"><?= lang('Podcast.delete') ?></Button>
 

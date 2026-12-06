@@ -35,6 +35,39 @@ $routes->group(
 );
 
 /*
+ * 03.12.2026, Abspann-Patch T1: Abspann je Podcast (Modules\Abspann). Wie bei den Sponsoren:
+ * session + csrf greifen global, das Recht podcast#<id>.edit prüft der Controller (echte 403).
+ * „speichern“ lädt hoch oder ersetzt einen vorhandenen Abspann.
+ */
+$routes->group(
+    config('Admin')->gateway . '/podcasts/(:num)/abspann',
+    [
+        'namespace' => 'Modules\Abspann\Controllers',
+    ],
+    static function ($routes): void {
+        $routes->post('speichern', 'AbspannController::attemptSpeichern/$1', [
+            'as' => 'podcast-abspann-speichern',
+        ]);
+        $routes->post('entfernen', 'AbspannController::attemptEntfernen/$1', [
+            'as' => 'podcast-abspann-entfernen',
+        ]);
+        $routes->post('vorbelegung', 'AbspannController::attemptVorbelegung/$1', [
+            'as' => 'podcast-abspann-vorbelegung',
+        ]);
+    },
+);
+
+/*
+ * 04.12.2026, Abspann-Patch T3: Haken je Folge. Recht podcast#<id>.episodes.manage-publications prüft
+ * der Controller (echte 403), session + csrf greifen global.
+ */
+$routes->post(
+    config('Admin')->gateway . '/podcasts/(:num)/episodes/(:num)/abspann',
+    'FolgeController::attemptHaken/$1/$2',
+    ['namespace' => 'Modules\Abspann\Controllers', 'as' => 'episode-abspann-haken'],
+);
+
+/*
  * Etappe 4: Schreiben im Namen des Podcasts, dessen Seite man ansieht (Modules\Schreiben).
  * Öffentliche Podcast-URLs, nur POST. CSRF prüft Castopods globaler Filter, Anmeldung und
  * Recht der Controller (403). Der Podcast kommt aus der URL, nie aus einem Formularfeld.

@@ -36,6 +36,9 @@
 
 <?= $this->section('content') ?>
 
+<?php // castpod-patches: Abspann (04.12.2026, T3) – Haken und Zustand ?>
+<?= view('episode/_abspann', ['podcast' => $podcast, 'episode' => $episode, 'zurueck' => 'view']) ?>
+
 <div class="mb-12">
     <?= audio_player($episode->audio->file_url, $episode->audio->file_mimetype) ?>
 </div>

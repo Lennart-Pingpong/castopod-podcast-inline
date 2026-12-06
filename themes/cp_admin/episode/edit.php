@@ -287,6 +287,9 @@
 
 </form>
 
+<?php // castpod-patches: Abspann (04.12.2026, T3) – eigenes Formular, deshalb nach </form> ?>
+<?= view('episode/_abspann', ['podcast' => $podcast, 'episode' => $episode, 'zurueck' => 'edit']) ?>
+
 <?php if ($episode->published_at === null): ?>
     <?php // @icon("delete-bin-fill")?>
     <Button class="mt-8" variant="danger" uri="<?= route_to('episode-delete', $podcast->id, $episode->id) ?>" iconLeft="delete-bin-fill"><?= lang('Episode.delete') ?></Button>    

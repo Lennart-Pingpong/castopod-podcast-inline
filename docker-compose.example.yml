@@ -2,7 +2,7 @@
 # Paths assume this repository is cloned next to your docker-compose.yml.
 services:
   castopod:
-    image: castopod/castopod:1.15.5   # pin it – the theme replaces whole template directories
+    image: castopod/castopod:1.15.6   # pin it – the theme replaces whole template directories
     volumes:
       # ... your existing volumes (media, .env) stay as they are ...
       # podcast-inline: whole directories, read-only; themes and modules always together
@@ -15,3 +15,4 @@ services:
       - ./castopod-podcast-inline/modules/Commands:/app/modules/Commands:ro
       - ./castopod-podcast-inline/modules/Kapitel:/app/modules/Kapitel:ro
       - ./castopod-podcast-inline/modules/Schreiben:/app/modules/Schreiben:ro
+      - ./castopod-podcast-inline/modules/Abspann:/app/modules/Abspann:ro
